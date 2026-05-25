@@ -124,7 +124,7 @@ export default function HomeScreen() {
         return {
           ...task,
           title: taskText,
-          image: selectedImage || task.image,
+          image: selectedImage,
         };
       }
 
@@ -248,6 +248,17 @@ export default function HomeScreen() {
               </Text>
             </TouchableOpacity>
 
+            {selectedImage && (
+              <TouchableOpacity
+                style={styles.removeImageButton}
+                onPress={() => setSelectedImage(null)}
+              >
+                <Text style={styles.removeImageText}>
+                  Quitar foto
+                </Text>
+              </TouchableOpacity>
+            )}
+
             <TouchableOpacity
               style={styles.addButton}
               onPress={
@@ -265,58 +276,58 @@ export default function HomeScreen() {
       </Modal>
 
       <Modal
-          visible={detailModalVisible}
-          transparent
-          animationType="slide"
-          onRequestClose={() => {
-            setDetailModalVisible(false);
-          }}
-        >
+        visible={detailModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => {
+          setDetailModalVisible(false);
+        }}
+      >
 
-          <View style={styles.modalContainer}>
-            <View style={styles.modalContent}>
-              {selectedTask && (
+        <View style={styles.modalContainer}>
+          <View style={styles.modalContent}>
+            {selectedTask && (
 
-                <>
+              <>
 
-                  <Text style={styles.modalTitle}>
-                    Detalle de tarea
+                <Text style={styles.modalTitle}>
+                  Detalle de tarea
+                </Text>
+
+                <Text style={styles.cardText}>
+                  {selectedTask.title}
+                </Text>
+
+                {selectedTask.image && (
+                  <Image
+                    source={{ uri: selectedTask.image }}
+                    style={styles.taskImage}
+                  />
+                )}
+
+                <TouchableOpacity
+                  style={styles.addButton}
+                  onPress={() => {
+                    setTaskText(selectedTask.title);
+                    setSelectedImage(selectedTask.image);
+                    setEditingTaskId(selectedTask.id);
+                    setDetailModalVisible(false);
+                    setModalVisible(true);
+                  }}
+                >
+
+                  <Text style={styles.addButtonText}>
+                    Editar tarea
                   </Text>
 
-                  <Text style={styles.cardText}>
-                    {selectedTask.title}
-                  </Text>
+                </TouchableOpacity>
 
-                  {selectedTask.image && (
-                    <Image
-                      source={{ uri: selectedTask.image }}
-                      style={styles.taskImage}
-                    />
-                  )}
+              </>
 
-                  <TouchableOpacity
-                    style={styles.addButton}
-                    onPress={() => {
-                      setTaskText(selectedTask.title);
-                      setSelectedImage(selectedTask.image);
-                      setEditingTaskId(selectedTask.id);
-                      setDetailModalVisible(false);
-                      setModalVisible(true);
-                    }}
-                  >
-
-                    <Text style={styles.addButtonText}>
-                      Editar tarea
-                    </Text>
-
-                  </TouchableOpacity>
-
-                </>
-
-              )}
-            </View>
+            )}
           </View>
-        </Modal>
+        </View>
+      </Modal>
 
     </View>
   );
@@ -404,6 +415,16 @@ const styles = StyleSheet.create({
 
   cameraButtonText: {
     color: '#fff',
+    fontWeight: 'bold',
+  },
+
+  removeImageButton: {
+    marginTop: 10,
+    alignItems: 'center',
+  },
+
+  removeImageText: {
+    color: '#FF4D4D',
     fontWeight: 'bold',
   },
 
